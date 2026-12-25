@@ -1,0 +1,6 @@
+{
+  "name": "zahıdwats",
+  "description": "Your World. Your Conversations. A secure, bilingual (Arabic RTL & English LTR) real-time messaging platform.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

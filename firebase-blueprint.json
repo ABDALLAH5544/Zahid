@@ -1,0 +1,419 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly visible user profile without PII (no email or phone).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-zA-Z0-9_]+$" },
+        "usernameLower": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "bio": { "type": "string", "maxLength": 240 },
+        "profileTheme": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "avatarMediaId": { "type": "string", "maxLength": 128 },
+        "isOnline": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "username", "usernameLower", "displayName", "bio", "profileTheme", "isOnline", "createdAt", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Maps a unique lowercase username to a user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-zA-Z0-9_]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Owner-only user record containing email and personal preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "language": { "type": "string", "enum": ["ar", "en"] },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "fontSize": { "type": "string", "enum": ["sm", "md", "lg"] },
+        "lastSeenVisibility": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "onlineVisibility": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "profileVisibility": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "messageAlerts": { "type": "boolean" },
+        "groupAlerts": { "type": "boolean" },
+        "soundEnabled": { "type": "boolean" },
+        "browserNotifications": { "type": "boolean" },
+        "showLockPreview": { "type": "boolean" },
+        "autoDownloadMedia": { "type": "boolean" },
+        "favoriteStickers": { "type": "array" },
+        "recentStickers": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "language",
+        "theme",
+        "accentColor",
+        "fontSize",
+        "lastSeenVisibility",
+        "onlineVisibility",
+        "profileVisibility",
+        "messageAlerts",
+        "groupAlerts",
+        "soundEnabled",
+        "browserNotifications",
+        "showLockPreview",
+        "autoDownloadMedia",
+        "favoriteStickers",
+        "recentStickers",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomSticker": {
+      "title": "CustomSticker",
+      "description": "User-created custom sticker.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "keywords": { "type": "string", "maxLength": 120 },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "mediaId": { "type": "string", "maxLength": 128 },
+        "svgMarkup": { "type": "string", "maxLength": 8000 },
+        "isAnimated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "label", "keywords", "isAnimated", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Conversation metadata for private, group, or saved chats.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["private", "group", "saved"] },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "announcement": { "type": "string", "maxLength": 400 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "avatarMediaId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "directPairKey": { "type": "string", "maxLength": 128 },
+        "lastMessagePreview": { "type": "string", "maxLength": 200 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "lastMessageSenderId": { "type": "string", "maxLength": 128 },
+        "pinnedMessageId": { "type": "string", "maxLength": 128 },
+        "pinnedMessagePreview": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "name", "description", "announcement", "createdBy", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ChatMember": {
+      "title": "ChatMember",
+      "description": "Master Gate membership and permissions document for a chat.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["owner", "admin", "member"] },
+        "canSendMessages": { "type": "boolean" },
+        "canAddMembers": { "type": "boolean" },
+        "canEditInfo": { "type": "boolean" },
+        "isPinned": { "type": "boolean" },
+        "isMuted": { "type": "boolean" },
+        "isArchived": { "type": "boolean" },
+        "isTyping": { "type": "boolean" },
+        "typingDisplayName": { "type": "string", "maxLength": 64 },
+        "typingUpdatedAt": { "type": "string", "format": "date-time" },
+        "lastReadAt": { "type": "string", "format": "date-time" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "role",
+        "canSendMessages",
+        "canAddMembers",
+        "canEditInfo",
+        "isPinned",
+        "isMuted",
+        "isArchived",
+        "isTyping",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "UserChatPointer": {
+      "title": "UserChatPointer",
+      "description": "User-scoped index entry for fast chat list loading without cross-user scraping.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["private", "group", "saved"] },
+        "name": { "type": "string", "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "otherUserId": { "type": "string", "maxLength": 128 },
+        "isPinned": { "type": "boolean" },
+        "isMuted": { "type": "boolean" },
+        "isArchived": { "type": "boolean" },
+        "unreadCount": { "type": "number" },
+        "lastMessagePreview": { "type": "string", "maxLength": 200 },
+        "lastMessageSenderId": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chatId",
+        "type",
+        "name",
+        "isPinned",
+        "isMuted",
+        "isArchived",
+        "unreadCount",
+        "lastMessagePreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A chat message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["text", "image", "video", "audio", "file", "sticker", "system"] },
+        "content": { "type": "string", "maxLength": 4000 },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "mediaId": { "type": "string", "maxLength": 128 },
+        "mediaMime": { "type": "string", "maxLength": 120 },
+        "mediaName": { "type": "string", "maxLength": 200 },
+        "mediaSize": { "type": "number" },
+        "mediaDuration": { "type": "number" },
+        "mediaWaveform": { "type": "array" },
+        "stickerId": { "type": "string", "maxLength": 128 },
+        "stickerLabel": { "type": "string", "maxLength": 64 },
+        "stickerSvgMarkup": { "type": "string", "maxLength": 8000 },
+        "stickerMediaUrl": { "type": "string", "maxLength": 1000 },
+        "stickerIsAnimated": { "type": "boolean" },
+        "replyTo": { "type": "object" },
+        "forwardedFromId": { "type": "string", "maxLength": 128 },
+        "isPinned": { "type": "boolean" },
+        "isEdited": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["sent", "delivered", "read"] },
+        "reactions": { "type": "object" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "type",
+        "content",
+        "isPinned",
+        "isEdited",
+        "isDeleted",
+        "status",
+        "reactions",
+        "readBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSettings": {
+      "title": "ChatSettings",
+      "description": "Per-user visual customization settings for a conversation.",
+      "type": "object",
+      "properties": {
+        "wallpaperType": { "type": "string", "enum": ["default", "solid", "gradient", "builtin", "custom"] },
+        "wallpaperValue": { "type": "string", "maxLength": 600 },
+        "wallpaperMediaId": { "type": "string", "maxLength": 128 },
+        "wallpaperBrightness": { "type": "number" },
+        "outgoingColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "incomingColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "bubbleStyle": { "type": "string", "enum": ["rounded", "sharp", "pill", "classic"] },
+        "bubbleRadius": { "type": "number" },
+        "bubbleOpacity": { "type": "number" },
+        "useGradient": { "type": "boolean" },
+        "fontSize": { "type": "string", "enum": ["sm", "md", "lg"] },
+        "chatSpacing": { "type": "string", "enum": ["compact", "comfortable", "spacious"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "wallpaperType",
+        "wallpaperValue",
+        "wallpaperBrightness",
+        "outgoingColor",
+        "incomingColor",
+        "bubbleStyle",
+        "bubbleRadius",
+        "bubbleOpacity",
+        "useGradient",
+        "fontSize",
+        "chatSpacing",
+        "updatedAt"
+      ]
+    },
+    "ContactItem": {
+      "title": "ContactItem",
+      "description": "Accepted contact relationship owned by a user.",
+      "type": "object",
+      "properties": {
+        "contactId": { "type": "string", "maxLength": 128 },
+        "nickname": { "type": "string", "maxLength": 64 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contactId", "addedAt"]
+    },
+    "ContactRequest": {
+      "title": "ContactRequest",
+      "description": "Pending, accepted, or rejected contact request between two users.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "receiverId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "receiverId", "status", "createdAt", "updatedAt"]
+    },
+    "BlockedItem": {
+      "title": "BlockedItem",
+      "description": "User blocked by owner.",
+      "type": "object",
+      "properties": {
+        "blockedId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedId", "createdAt"]
+    },
+    "SavedMessageItem": {
+      "title": "SavedMessageItem",
+      "description": "Compact saved message bookmark snapshot owned by a user.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string", "maxLength": 128 },
+        "chatId": { "type": "string", "maxLength": 128 },
+        "chatName": { "type": "string", "maxLength": 80 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["text", "image", "video", "audio", "file", "sticker", "system"] },
+        "content": { "type": "string", "maxLength": 4000 },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "mediaMime": { "type": "string", "maxLength": 120 },
+        "mediaName": { "type": "string", "maxLength": 200 },
+        "mediaSize": { "type": "number" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "chatId", "type", "content", "savedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification delivered to a user.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["message", "group_invite", "contact_request", "mention", "reply", "reaction"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 240 },
+        "relatedChatId": { "type": "string", "maxLength": 128 },
+        "relatedMessageId": { "type": "string", "maxLength": 128 },
+        "actorId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "body", "isRead", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Immutable abuse/spam report submitted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "targetChatId": { "type": "string", "maxLength": 128 },
+        "targetMessageId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reason", "details", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Publicly searchable user profiles without PII."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Unique @username reservation lookup table."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user account data and settings (owner-only)."
+    },
+    "/users/{userId}/customStickers/{stickerId}": {
+      "schema": { "$ref": "#/entities/CustomSticker" },
+      "description": "User's custom uploaded stickers."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Chat room metadata for private, group, and saved chats."
+    },
+    "/chats/{chatId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ChatMember" },
+      "description": "Master Gate membership and permissions subcollection."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Chat messages subcollection."
+    },
+    "/chats/{chatId}/chatSettings/{userId}": {
+      "schema": { "$ref": "#/entities/ChatSettings" },
+      "description": "Per-user visual customization for a chat."
+    },
+    "/userChats/{userId}/items/{chatId}": {
+      "schema": { "$ref": "#/entities/UserChatPointer" },
+      "description": "User-scoped chat list pointer index."
+    },
+    "/contacts/{ownerId}/items/{contactId}": {
+      "schema": { "$ref": "#/entities/ContactItem" },
+      "description": "Accepted contacts owned by a user."
+    },
+    "/contactRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ContactRequest" },
+      "description": "Contact requests between users."
+    },
+    "/blockedUsers/{ownerId}/items/{blockedId}": {
+      "schema": { "$ref": "#/entities/BlockedItem" },
+      "description": "Users blocked by owner."
+    },
+    "/savedMessages/{ownerId}/items/{messageId}": {
+      "schema": { "$ref": "#/entities/SavedMessageItem" },
+      "description": "Saved message bookmarks owned by a user."
+    },
+    "/notifications/{userId}/items/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "In-app notifications owned by a user."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Immutable user reports."
+    }
+  }
+}
